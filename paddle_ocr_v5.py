@@ -88,9 +88,6 @@ async def ocr_inference_base64(request: Base64ImageRequest):
 
         return JSONResponse(content={"texts": texts})
 
-    except base64.binascii.Error:
-        raise HTTPException(status_code=400, detail="Invalid base64 encoding")
-
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
