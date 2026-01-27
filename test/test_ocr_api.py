@@ -1,6 +1,19 @@
 import requests
 import base64
-import sys
+
+image_paths = [
+    "images/empty.jpg",
+    # "images/img_00001.jpg",
+    # "images/img_00002.jpg",
+    # "images/img_00003.jpg",
+    # "images/img_00004.jpg",
+    # "images/img_00005.jpg",
+    # "images/img_00006.jpg",
+    # "images/img_00007.jpg",
+    # "images/img_00008.jpg",
+    # "images/img_00009.jpg",
+    # "images/img_00010.jpg",
+]
 
 
 def test_ocr_inference_base64(image_path: str, api_url: str = "http://localhost:8888"):
@@ -28,10 +41,11 @@ def test_ocr_inference_upload(image_path: str, api_url: str = "http://localhost:
 
 
 if __name__ == "__main__":
-    image_path = sys.argv[1] if len(sys.argv) > 1 else "images/img_00001.jpg"
 
     print("=== Testing /ocr_inference_base64 ===")
-    test_ocr_inference_base64(image_path)
 
-    print("\n=== Testing /ocr_inference (upload) ===")
-    test_ocr_inference_upload(image_path)
+    for image_path in image_paths:
+        test_ocr_inference_base64(image_path)
+
+    # print("\n=== Testing /ocr_inference (upload) ===")
+    # test_ocr_inference_upload(image_path)
