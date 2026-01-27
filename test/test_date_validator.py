@@ -92,6 +92,194 @@ class TestExtractDateMinguo:
         assert DateValidator.extract_date("1150502") == EXPECTED_MINGUO
 
 
+class TestExtractDateEngMonth_DMMY:
+    """英文月份格式 DD MMM YY 測試"""
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("02 MAY 26") == EXPECTED_AD
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("02-MAY-26") == EXPECTED_AD
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("02.MAY.26") == EXPECTED_AD
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("02/MAY/26") == EXPECTED_AD
+
+    def test_lowercase(self):
+        assert DateValidator.extract_date("02 may 26") == EXPECTED_AD
+
+
+class TestExtractDateEngMonth_DMMYYYY:
+    """英文月份格式 DD MMM YYYY 測試"""
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("02 MAY 2026") == EXPECTED_AD
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("02-MAY-2026") == EXPECTED_AD
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("02.MAY.2026") == EXPECTED_AD
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("02/MAY/2026") == EXPECTED_AD
+
+
+class TestExtractDateEngMonth_YYYYMMD:
+    """英文月份格式 YYYY MMM DD 測試"""
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("2026 MAY 02") == EXPECTED_AD
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("2026-MAY-02") == EXPECTED_AD
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("2026.MAY.02") == EXPECTED_AD
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("2026/MAY/02") == EXPECTED_AD
+
+
+class TestExtractDateEngMonth_MMMYYYY:
+    """英文月份格式 MMM YYYY 測試 (day=1)"""
+
+    EXPECTED = {"count": 1, "date": {"year": 2026, "month": 5, "day": 1}}
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("MAY 2026") == self.EXPECTED
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("MAY-2026") == self.EXPECTED
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("MAY.2026") == self.EXPECTED
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("MAY/2026") == self.EXPECTED
+
+    def test_two_digit_year(self):
+        assert DateValidator.extract_date("MAY 26") == self.EXPECTED
+
+
+class TestExtractDateEngMonth_MMMDDYY:
+    """英文月份格式 MMM DD YY 測試"""
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("MAY 02 26") == EXPECTED_AD
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("MAY-02-26") == EXPECTED_AD
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("MAY.02.26") == EXPECTED_AD
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("MAY/02/26") == EXPECTED_AD
+
+
+class TestExtractDateEngMonth_MMMDDYYYY:
+    """英文月份格式 MMM DD YYYY 測試"""
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("MAY 02 2026") == EXPECTED_AD
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("MAY-02-2026") == EXPECTED_AD
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("MAY.02.2026") == EXPECTED_AD
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("MAY/02/2026") == EXPECTED_AD
+
+
+class TestExtractDateYYMMDD:
+    """兩位數年份格式 YY MM DD 測試"""
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("26 05 02") == EXPECTED_AD
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("26-05-02") == EXPECTED_AD
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("26.05.02") == EXPECTED_AD
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("26/05/02") == EXPECTED_AD
+
+
+class TestExtractDateYYYYMM:
+    """年月格式 YYYY MM 測試 (day=1)"""
+
+    EXPECTED = {"count": 1, "date": {"year": 2026, "month": 5, "day": 1}}
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("2026 05") == self.EXPECTED
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("2026-05") == self.EXPECTED
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("2026.05") == self.EXPECTED
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("2026/05") == self.EXPECTED
+
+
+class TestExtractDateMMYYYY:
+    """月年格式 MM YYYY 測試 (day=1)"""
+
+    EXPECTED = {"count": 1, "date": {"year": 2026, "month": 5, "day": 1}}
+
+    def test_space_separator(self):
+        assert DateValidator.extract_date("05 2026") == self.EXPECTED
+
+    def test_dash_separator(self):
+        assert DateValidator.extract_date("05-2026") == self.EXPECTED
+
+    def test_dot_separator(self):
+        assert DateValidator.extract_date("05.2026") == self.EXPECTED
+
+    def test_slash_separator(self):
+        assert DateValidator.extract_date("05/2026") == self.EXPECTED
+
+
+class TestExtractDateMMDD:
+    """月日格式 MM DD 測試 (year=當前年份)"""
+
+    def test_space_separator(self):
+        from datetime import datetime
+
+        current_year = datetime.now().year
+        expected = {"count": 1, "date": {"year": current_year, "month": 5, "day": 2}}
+        assert DateValidator.extract_date("05 02") == expected
+
+    def test_dash_separator(self):
+        from datetime import datetime
+
+        current_year = datetime.now().year
+        expected = {"count": 1, "date": {"year": current_year, "month": 5, "day": 2}}
+        assert DateValidator.extract_date("05-02") == expected
+
+    def test_dot_separator(self):
+        from datetime import datetime
+
+        current_year = datetime.now().year
+        expected = {"count": 1, "date": {"year": current_year, "month": 5, "day": 2}}
+        assert DateValidator.extract_date("05.02") == expected
+
+    def test_slash_separator(self):
+        from datetime import datetime
+
+        current_year = datetime.now().year
+        expected = {"count": 1, "date": {"year": current_year, "month": 5, "day": 2}}
+        assert DateValidator.extract_date("05/02") == expected
+
+
 class TestExtractDateInvalid:
     """無效日期測試"""
 
